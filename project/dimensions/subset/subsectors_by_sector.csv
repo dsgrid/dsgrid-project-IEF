@@ -1,7 +1,9 @@
 id,commercial_subsectors,industrial_subsectors,residential_subsectors,transportation_subsectors
 unspecified,x,,x,
 ldv-car,,,,x
+ldv-car-phev,,,,x
 ldv-light-truck,,,,x
+ldv-light-truck-phev,,,,x
 truck-light,,,,x
 truck-medium,,,,x
 truck-heavy,,,,x
@@ -10,7 +12,7 @@ school-bus,,,,x
 cement_concrete,,x,,
 chemical,,x,,
 construction,,x,,
-datacenter,x,,,
+datacenter,,x,,
 food_bev,,x,,
 iron_steel,,x,,
 mining,,x,,
@@ -18,4 +20,4 @@ other,,x,,
 pesticides_fertilizer,,x,,
 pet_refinery,,x,,
 pulp_paper,,x,,
-water_treatment,x,,,
+water_treatment,,x,,

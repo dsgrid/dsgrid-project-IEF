@@ -3,7 +3,7 @@
   dataset_type: "modeled",
   data_source: "evi-grid-national-framework",
   sector_description: "electric load associated with light, medium, and heavy-duty road transportation",
-  description: "IEF Year 2 Task 2-1 results from the evi-grid-national-framework (Jan 2025) with profiles using 2018 as the weather year",
+  description: "IEF Year 2 Task 2-1 results from the evi-grid-national-framework with profiles using 2018 as the weather year",
   origin_creator: "Nick Reinicke",
   origin_organization: "NREL",
   origin_contributors: [
@@ -12,36 +12,29 @@
     "Jiayun Sun",
   ],
   origin_project: "IEF Year 2, Task 2-1",
-  origin_date: "2025-01-30",
-  origin_version: "1",
-  source: "evi-grid-national-framework simulations",
+  data_source_date: "2025-01-30",
+  data_source_version: "1",
+  data_source_doi_url: "evi-grid-national-framework simulations",
   data_classification: "low",
   tags: [
     "TEMPO",
     "evi-grid-national-framework",
     "EVI-Pro",
     "EV",
-    "electric vehicle"
+    "electric vehicle",
   ],
   trivial_dimensions: [
     "weather_year",
-    "sector"
+    "sector",
   ],
-  use_project_geography_time_zone: true,
-  data_schema: {
-    table_format: {
-      format_type: "unpivoted",
-    },
-    data_schema_type: "one_table",
-  },
   dimensions: [
-    { 
-     "class": "County",
+    {
+      "class": "County",
       type: "geography",
       name: "county",
       file: "dimensions/counties.csv",
       module: "dsgrid.dimension.standard",
-      description: "US counties, Census 2020 vintage, AK/HI included, no territories.",
+      description: "US counties, Census 2023 vintage, AK/HI included",
     },
     {
       type: "sector",
@@ -50,7 +43,6 @@
       file: "dimensions/sectors.csv",
       module: "dsgrid.dimension.standard",
       name: "sector",
-      
     },
     {
       type: "subsector",
@@ -59,7 +51,6 @@
       file: "dimensions/subsectors.csv",
       module: "dsgrid.dimension.standard",
       name: "subsector",
-      
     },
     {
       type: "metric",
@@ -82,16 +73,16 @@
       name: "model_year",
       file: "dimensions/years.csv",
       module: "dsgrid.dimension.standard",
-      "class": "ModelYear",     
+      "class": "ModelYear",
       description: "model years, 2025 - 2050, every 5 years",
     },
     {
-      type: 'weather_year',
-      class: 'WeatherYear',
-      name: 'weather_2018',
-      description: 'Weather year, 2018 only',
-      file: '../../../project/dimensions/weather_years.csv',
-      module: 'dsgrid.dimension.standard',
+      type: "weather_year",
+      "class": "WeatherYear",
+      name: "weather_2018",
+      description: "Weather year, 2018 only",
+      file: "../../../project/dimensions/weather_years.csv",
+      module: "dsgrid.dimension.standard",
     },
     {
       "class": "Time",
@@ -108,6 +99,15 @@
       measurement_type: "total",
       format: "one_week_per_month_by_hour",
       description: "EVI-X Time - month, day of week, and hour of day.",
-    }, 
-  ]
-}    
+    },
+  ],
+  data_layout: {
+    table_format: "one_table",
+    value_format: "stacked",
+    data_file: {
+      path: "transport/table.parquet",
+    },
+    expected_associations: ["expected_associations"],
+    missing_associations: ["missing_associations"],
+  },
+}
