@@ -1,0 +1,16 @@
+{
+  mappings: [
+    {
+      description: "CONUS states (including D.C.) to CONUS county for DECARB industrial dataset",
+      dimension_type: "geography",
+      file: "dimension_mappings/state_to_county_industrial.csv",
+      mapping_type: "many_to_many_disaggregation",
+    },
+    {
+      description: "Duplicating the calculated stated policies scenario residuals for all project scenarios",
+      dimension_type: "scenario",
+      file: "dimension_mappings/scenario_to_scenario.csv",
+      mapping_type: "duplication",
+    },
+  ]
+}
