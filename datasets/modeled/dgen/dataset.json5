@@ -29,7 +29,6 @@
     "weather_year",
     "scenario",
   ],
-  use_project_geography_time_zone: true,
   dimensions: [
     {
       "class": "GeographyDimensionBaseModel",

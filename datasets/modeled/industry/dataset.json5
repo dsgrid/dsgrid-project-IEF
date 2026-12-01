@@ -23,7 +23,6 @@
     "sector",
     "weather_year",
   ],
-  use_project_geography_time_zone: true,
   dimensions: [
     {
       type: "geography",

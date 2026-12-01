@@ -27,7 +27,6 @@
     "weather_year",
     "sector"
   ],
-  use_project_geography_time_zone: true,
   data_layout: {
     table_format: "one_table",
     value_format: "stacked",
