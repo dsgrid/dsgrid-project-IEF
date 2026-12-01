@@ -27,7 +27,6 @@
     "weather_year",
     "sector",
   ],
-  use_project_geography_time_zone: true,
   dimensions: [
     {
       "class": "County",
@@ -106,8 +105,9 @@
     table_format: "one_table",
     value_format: "stacked",
     data_file: {
-      path: "table.parquet",
+      path: "transport/table.parquet",
     },
-    missing_associations: ["ief_2025_transport__missing_dimension_record_combinations.parquet"]
+    expected_associations: ["expected_associations"],
+    missing_associations: ["missing_associations"],
   },
 }
