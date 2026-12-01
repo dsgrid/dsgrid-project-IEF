@@ -11,8 +11,8 @@
     "Daniel Thom",
   ],
   origin_project: "IEF",
-  origin_date: "2025-07-09",
-  origin_version: "v0.1.0",
+  data_source_date: "2025-07-09",
+  data_source_version: "v0.1.0",
   data_source: "EIA, NREL, Scout, dGen",
   data_source_doi_url: "NREL",
   data_classification: "low",
@@ -21,14 +21,6 @@
     "residual"
   ],
   trivial_dimensions: ['weather_year', 'scenario','sector','subsector'],
-  data_schema: {
-    table_format: {
-      format_type: "unpivoted",
-      value_column: "value",
-    },
-    data_schema_type: "standard",
-  },
-
   dimensions: [
     {
       type: "geography",
@@ -84,7 +76,6 @@
       frequency: "P0DT1H0M0.000000S",
       name: "time_est",
       time_type: "datetime",
-      leap_day_adjustment: "none",
       description: "Time dimension, 2018 hourly EST, period ending, no Leap Day Adjustment, total value",
       time_interval_type: "period_beginning",
       str_format: "%Y-%m-%d %H:%M:%S",
@@ -107,10 +98,13 @@
     },
   ],
   data_layout: {
-    table_format: "one_table",
+    table_format: "two_table",
     value_format: "stacked",
     data_file: {
-      path: "load_data.parquet",
+      path: "residential_residual_2018/load_data.parquet",
+    },
+    lookup_data_file: {
+      path: "residential_residual_2018/load_data_lookup.parquet",
     },
   },
 }
